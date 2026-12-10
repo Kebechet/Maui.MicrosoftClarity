@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.0.0](https://github.com/Kebechet/Maui.MicrosoftClarity/compare/v4.0.2...v5.0.0) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* **deps:** the minimum iOS version is now 15.0 (was 11.0). Set your app's iOS SupportedOSPlatformVersion to 15.0 or higher.
+
+### Bug Fixes
+
+* **deps:** move onto Clarity iOS 4.1.2 ([ba58f63](https://github.com/Kebechet/Maui.MicrosoftClarity/commit/ba58f63ab3a683e02c3f0f1c515ad493a13065eb))
+
 ## [4.0.2](https://github.com/Kebechet/Maui.MicrosoftClarity/compare/v4.0.1...v4.0.2) (2026-12-10)
 
 

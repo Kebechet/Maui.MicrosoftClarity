@@ -31,7 +31,7 @@
     <DebugSymbols>true</DebugSymbols>
     <DebugType>embedded</DebugType>
     <PackageIcon>icon.png</PackageIcon>
-    <Version>4.0.2</Version> <!-- x-release-please-version -->
+    <Version>5.0.0</Version> <!-- x-release-please-version -->
     <PackageReleaseNotes>Moved onto the Clarity iOS 4.1.2 binding, which records on iOS 27. Clarity iOS 4.0.0 did not record there at all: it logged "Clarity only works on iOS 26 and below" and stayed idle. Also fixed in the native SDK: a crash with image layers of invalid dimensions (4.1.0) and SwiftUI gradient view capture crashes on iOS 18 (4.1.1).
 BREAKING: the minimum iOS version is now 15.0 (was 11.0), because Clarity iOS 4.1.0 raised its deployment target to iOS 15. Set your app's iOS SupportedOSPlatformVersion to 15.0 or higher. Recording itself still needs iOS 16, as since Clarity iOS 4.0.0. See https://github.com/microsoft/clarity-apps/issues/289
 Android is unchanged (Clarity Android 3.11.0).
