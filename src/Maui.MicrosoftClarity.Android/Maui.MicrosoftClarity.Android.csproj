@@ -18,11 +18,9 @@
     <RepositoryType>git</RepositoryType>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <PackageIcon>icon.png</PackageIcon>
-    <Version>3.10.0.0</Version>
-    <PackageReleaseNotes>3.10.0.0: bumped native Clarity Android SDK from 3.8.2 to 3.10.0.
-3.8.3: [Enhancement] Enhanced session upload reliability.
-3.9.0: [Feature] Support Android 17 (API 37). [Feature] Support Jetpack Compose 1.11. [BugFix] Fixed a skia shader rendering issue.
-3.10.0: no upstream note published.
+    <Version>3.11.0.0</Version>
+    <PackageReleaseNotes>3.11.0.0: bumped native Clarity Android SDK from 3.10.0 to 3.11.0.
+3.11.0: no upstream note published.
 Changelog: https://learn.microsoft.com/en-us/clarity/mobile-sdk/sdk-changelog#android-sdk-changelog</PackageReleaseNotes>
   </PropertyGroup>
 
@@ -44,7 +42,7 @@ Changelog: https://learn.microsoft.com/en-us/clarity/mobile-sdk/sdk-changelog#an
   <ItemGroup>
     <!--The AAR is downloaded from Maven Central and its POM drives Java dependency
     verification, so every Clarity bump cross-checks the PackageReference list below.-->
-    <AndroidMavenLibrary Include="com.microsoft.clarity:clarity" Version="3.10.0" />
+    <AndroidMavenLibrary Include="com.microsoft.clarity:clarity" Version="3.11.0" />
   </ItemGroup>
 
   <ItemGroup>
