@@ -32,10 +32,8 @@
     <DebugType>embedded</DebugType>
     <PackageIcon>icon.png</PackageIcon>
     <Version>4.0.1</Version> <!-- x-release-please-version -->
-    <PackageReleaseNotes>Moved onto the Clarity Android 3.10.0 and Clarity iOS 4.0.0 bindings.
-Android, since 3.8.2: enhanced session upload reliability (3.8.3); Android 17 (API 37) and Jetpack Compose 1.11 support plus a skia shader rendering fix (3.9.0); MaskingMode.Strict honored for React Native apps (3.10.0, no effect here - this package always configures ApplicationFramework.Native).
-iOS, since 3.5.2: ComPDFKit PDF annotation crash fix (3.5.3); session upload fix (3.5.4); optimized screen capture (4.0.0).
-iOS 13 to 15: Clarity 4.0.0 still links and builds there but stays idle, so there is no recording below iOS 16. The minimum stays at 11.0, so no consumer has to raise their own floor. See https://github.com/microsoft/clarity-apps/issues/289</PackageReleaseNotes>
+    <PackageReleaseNotes>Moved onto the Clarity Android 3.11.0 binding, which fixes a Java heap leak. While the native view picture stayed the same, every frame Clarity captured kept the previous frame's view nodes alive, so the heap grew for as long as the app stayed in the foreground and could end in an OutOfMemoryError. A Blazor Hybrid or WebView app leaked during normal use too, because its web content is recorded by clarity.js, not in the native picture. See https://github.com/microsoft/clarity-apps/issues/285
+iOS is unchanged (Clarity iOS 4.0.0): it still links and builds on iOS 13 to 15 but stays idle there, so there is no recording below iOS 16. See https://github.com/microsoft/clarity-apps/issues/289</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>
@@ -61,7 +59,7 @@ iOS 13 to 15: Clarity 4.0.0 still links and builds there but stays idle, so ther
 	</ItemGroup>
 
   <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-android'">
-    <PackageReference Include="Kebechet.Maui.MicrosoftClarity.Android" Version="3.10.0.0" />
+    <PackageReference Include="Kebechet.Maui.MicrosoftClarity.Android" Version="3.11.0.0" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-ios'">
