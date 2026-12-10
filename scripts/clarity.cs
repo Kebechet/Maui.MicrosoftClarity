@@ -24,6 +24,12 @@
 //   strip-verify <file>                             drop Sharpie's advisory [Verify(...)] attrs
 //   normalize-usings <ApiDefinitions.cs>            drop `using Clarity;`, ensure `using UIKit;`
 
+// A file-based app defaults to PublishAot=true, so every restore pulls the ILCompiler package
+// although this script is only ever run, never published. When that package gets a NuGet
+// advisory, restore prints NU1903 to stdout, where the bump scripts read their values:
+// https://github.com/advisories/GHSA-p3jp-9v83-76w9 broke the Android 3.11.0 bump that way.
+#:property PublishAot=false
+
 using System.Globalization;
 using System.Net;
 using System.Net.Http.Headers;
