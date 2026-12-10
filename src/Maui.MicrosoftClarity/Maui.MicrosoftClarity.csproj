@@ -9,7 +9,7 @@
 		<Nullable>enable</Nullable>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 
-		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">11.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">13.1</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
@@ -32,8 +32,10 @@
     <DebugType>embedded</DebugType>
     <PackageIcon>icon.png</PackageIcon>
     <Version>4.0.2</Version> <!-- x-release-please-version -->
-    <PackageReleaseNotes>Moved onto the Clarity Android 3.11.0 binding, which fixes a Java heap leak. While the native view picture stayed the same, every frame Clarity captured kept the previous frame's view nodes alive, so the heap grew for as long as the app stayed in the foreground and could end in an OutOfMemoryError. A Blazor Hybrid or WebView app leaked during normal use too, because its web content is recorded by clarity.js, not in the native picture. See https://github.com/microsoft/clarity-apps/issues/285
-iOS is unchanged (Clarity iOS 4.0.0): it still links and builds on iOS 13 to 15 but stays idle there, so there is no recording below iOS 16. See https://github.com/microsoft/clarity-apps/issues/289</PackageReleaseNotes>
+    <PackageReleaseNotes>Moved onto the Clarity iOS 4.1.2 binding, which records on iOS 27. Clarity iOS 4.0.0 did not record there at all: it logged "Clarity only works on iOS 26 and below" and stayed idle. Also fixed in the native SDK: a crash with image layers of invalid dimensions (4.1.0) and SwiftUI gradient view capture crashes on iOS 18 (4.1.1).
+BREAKING: the minimum iOS version is now 15.0 (was 11.0), because Clarity iOS 4.1.0 raised its deployment target to iOS 15. Set your app's iOS SupportedOSPlatformVersion to 15.0 or higher. Recording itself still needs iOS 16, as since Clarity iOS 4.0.0. See https://github.com/microsoft/clarity-apps/issues/289
+Android is unchanged (Clarity Android 3.11.0).
+Changelog: https://learn.microsoft.com/en-us/clarity/mobile-sdk/sdk-changelog#ios-sdk-changelog</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>
@@ -63,7 +65,7 @@ iOS is unchanged (Clarity iOS 4.0.0): it still links and builds on iOS 13 to 15 
   </ItemGroup>
 
   <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-ios'">
-    <PackageReference Include="Kebechet.Maui.MicrosoftClarity.iOS" Version="4.0.0.0" />
+    <PackageReference Include="Kebechet.Maui.MicrosoftClarity.iOS" Version="4.1.2.0" />
   </ItemGroup>
 
 </Project>
