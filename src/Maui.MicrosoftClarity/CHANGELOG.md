@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.0.2](https://github.com/Kebechet/Maui.MicrosoftClarity/compare/v4.0.1...v4.0.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** move onto Clarity Android 3.11.0 ([b9dd85f](https://github.com/Kebechet/Maui.MicrosoftClarity/commit/b9dd85fff7ad949194f4a7c514204b808c9fe35d))
+* **deps:** move onto Clarity Android 3.11.0 ([49f4cca](https://github.com/Kebechet/Maui.MicrosoftClarity/commit/49f4ccabd125d6f7c7471b5bf017fd638c1a5b38))
+
 ## [4.0.1](https://github.com/Kebechet/Maui.MicrosoftClarity/compare/v4.0.0...v4.0.1) (2026-09-11)
 
 
