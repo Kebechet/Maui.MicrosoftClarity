@@ -107,3 +107,15 @@ bundle id, so the demo keeps `com.companyname.demoapp` and nothing is replaced. 
 existing DEVELOPMENT certificate: `~/satisfit-signing/asc-dev-signing.cs` on the Mac always
 mints a *new* one, Apple caps them, and three already exist. Rig details are in the SatisFIT
 repo's `.claude/rules/app-automation.md`.
+
+**iOS logs:** a Debug build of the wrapper sets Clarity's log level to Verbose, but the iOS
+SDK writes to the unified log, not to stdout, so `devicectl ... --console` shows none of it.
+Read it with `idevicesyslog -u <udid> --no-colors -o <file>` (Homebrew `libimobiledevice`)
+for a phone on **USB**, or `xcrun simctl spawn <udid> log stream --predicate 'process ==
+"DemoApp"'` for a simulator. A real pass looks like `Initializing Clarity!` →
+`Capturing frame 1.` → `FrameType: full` → `Uploaded payload ...`.
+
+⚠️ **Test iOS 27 on a device, not the simulator.** On the iOS 27.2 simulator Clarity 4.1.2
+logs `Initializing Clarity!` and then never fetches its configuration or captures a frame,
+while an iOS 27.2.1 iPhone records normally. Clarity 4.0.0 refuses iOS 27 outright
+(`Clarity only works on iOS 26 and below`).
